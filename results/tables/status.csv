@@ -1,0 +1,11 @@
+part,status
+Reference and experimental files,"OK, embedded copies"
+CDS,"OK, sequence compatibility only"
+Mapping,"OK, observed receptor residues checked"
+L2 contacts,"OK, reference Arg only"
+Assembly 1,"OK, 5U8R and 5U8Q only"
+AlphaFold,"OK, monomer v6"
+PAE,"OK, directed matrix in angstroms"
+L2 fit,"OK, pLDDT >=70 and shared CA"
+Population,"optional, no input"
+Rotamers,"optional, no verified substitution models"

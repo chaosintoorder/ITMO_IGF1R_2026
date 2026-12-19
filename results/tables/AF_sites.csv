@@ -1,0 +1,6 @@
+alias,pos,protein,pLDDT,band
+A37T,67,p.Ala67Thr,55.19,low
+R407H,437,p.Arg437His,82.69,confident
+R431L,461,p.Arg461Leu,91.06,very high
+R739Q,739,p.Arg739Gln,30.72,very low
+D1135E,1135,p.Asp1135Glu,87.88,confident

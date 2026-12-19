@@ -1,0 +1,6 @@
+PDB,receptor_chains,ligand_chains,state,method,resolution_A,last_auth_aligned
+5U8R,A,,apo,X-ray,3,905
+5U8Q,A,B,IGF-1,X-ray,3.27,905
+1IGR,A,,fragment,X-ray,2.6,462
+7XGD,AB,,apo,cryo-EM,4,897
+7YRR,AB,CD,2 IGF-1,cryo-EM,4.3,897

@@ -1,0 +1,17 @@
+file,source,version,mode,downloaded_UTC,sha256
+5U8R.cif,https://files.rcsb.org/download/5U8R.cif,2.2 / 2024-10-30,embedded snapshot,not recorded,cbb1b8eec9d5512820801de830e3fffe214e816ebb5c3d4384a0a1e44b48f065
+online_5U8R.cif,https://files.rcsb.org/download/5U8R.cif,2.2 / 2024-10-30,cross-check only,2026-12-17T19:07:27+00:00,cbb1b8eec9d5512820801de830e3fffe214e816ebb5c3d4384a0a1e44b48f065
+5U8Q.cif,https://files.rcsb.org/download/5U8Q.cif,2.2 / 2024-10-23,embedded snapshot,not recorded,4c26e7c048222d64ae118c27e299ee0baf8e1bc2961457a495116adefadbc980
+online_5U8Q.cif,https://files.rcsb.org/download/5U8Q.cif,2.2 / 2024-10-23,cross-check only,2026-12-17T19:07:28+00:00,4c26e7c048222d64ae118c27e299ee0baf8e1bc2961457a495116adefadbc980
+1IGR.cif,https://files.rcsb.org/download/1IGR.cif,2.2 / 2024-10-30,embedded snapshot,not recorded,bcd34f15d0f7b8410266334de36ef661da5f22f12bc1e0b10bf308bf794e78e5
+online_1IGR.cif,https://files.rcsb.org/download/1IGR.cif,2.2 / 2024-10-30,cross-check only,2026-12-17T19:07:28+00:00,bcd34f15d0f7b8410266334de36ef661da5f22f12bc1e0b10bf308bf794e78e5
+7XGD.cif,https://files.rcsb.org/download/7XGD.cif,1.1 / 2024-10-09,embedded snapshot,not recorded,60c902dbcc41a75134d7f6e382ae2b50363a1617fbe0deac4a33c9c5bf6d0399
+online_7XGD.cif,https://files.rcsb.org/download/7XGD.cif,1.1 / 2024-10-09,cross-check only,2026-12-17T19:07:28+00:00,60c902dbcc41a75134d7f6e382ae2b50363a1617fbe0deac4a33c9c5bf6d0399
+7YRR.cif,https://files.rcsb.org/download/7YRR.cif,1.1 / 2024-10-16,embedded snapshot,not recorded,cb5b2c4392c68ffae99356e85a3e53971bd2d9641365bb3fd62220c1268b3ab5
+online_7YRR.cif,https://files.rcsb.org/download/7YRR.cif,1.1 / 2024-10-16,cross-check only,2026-12-17T19:07:29+00:00,cb5b2c4392c68ffae99356e85a3e53971bd2d9641365bb3fd62220c1268b3ab5
+P08069.json,https://rest.uniprot.org/uniprotkb/P08069.json,"entry 262, sequence 1",embedded snapshot,not recorded,94971c99415eec238964abbb8fe8738874e38a9ac065c65d2fe7f7f0174a6728
+online_P08069.json,https://rest.uniprot.org/uniprotkb/P08069.json,2026_04 / entry 262,cross-check only,2026-12-17T19:07:30+00:00,4ddb0c59a1cfad2d2f92c31d9473ad48e2795f621899c9557a00e37dbe859ffa
+NM_000875.5_CDS.fasta,https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NM_000875.5&rettype=fasta_cds_na&retmode=text,NM_000875.5,download,2026-12-17T19:07:30+00:00,6a0c7db8feb894e42847dbc1e1ab92bbdb48b1a74425f5305ca02a334df8010c
+AFDB_metadata.json,https://alphafold.ebi.ac.uk/api/prediction/P08069,v6,download,2026-12-17T19:07:36+00:00,c9483d22f1029e29c2901aaeeab4914690ae43c93aaf07df6ce5a769c76c5d19
+AF-P08069-F1-model_v6.pdb,https://alphafold.ebi.ac.uk/files/AF-P08069-F1-model_v6.pdb,v6,download,2026-12-17T19:07:37+00:00,9f6b7fc7b7603ecf15810c65bdf4bba1b1518afaa4520cad953aca0d1fcb463f
+AF-P08069-F1-predicted_aligned_error_v6.json,https://alphafold.ebi.ac.uk/files/AF-P08069-F1-predicted_aligned_error_v6.json,v6,download,2026-12-17T19:07:40+00:00,eb8f314af0fdcd053b8a413f17a3f851f0766ec01a2891dd188fab140d2286be

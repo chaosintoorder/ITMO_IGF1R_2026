@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IGF1R - Локальные контакты</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122d41;background:#f1f5f7;font:14px/1.45 system-ui,-apple-system,Arial,sans-serif}
+main{max-width:1280px;margin:auto;padding:21px 24px}header,.row,.tools,.controls,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}h1{font-size:clamp(21px,2.4vw,27px);line-height:1.2;letter-spacing:-.7px;margin:4px 0 0}
+.eyebrow{letter-spacing:1.5px;font-weight:750;color:#006e6a;font-size:11px;text-transform:uppercase}
+.sub,small{font-size:12px;color:#516679}.sub{font-weight:550}header{margin-bottom:17px}
+button,select{background:white;border:1px solid #c8d6dd;color:#213b50;font:inherit;font-weight:600;font-size:13px;border-radius:8px;cursor:pointer;padding:9px 11px;min-height:38px;max-width:100%}
+button:hover,select:hover{border-color:#008779}button.on{color:white;background:#103d51;border-color:#103d51}
+.controls{align-items:flex-end;gap:12px;margin:0 0 13px}.tools{gap:5px}.lab{display:block;color:#506376;font-size:12px;margin-bottom:4px;font-weight:600}
+.controls>div:last-child{margin-left:auto}button:focus-visible,select:focus-visible{outline:2px solid #078479;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{border:1px solid #d5e0e6;border-radius:15px;overflow:hidden;background:white;min-width:0}
+article .row{padding:14px 17px 0;gap:6px;position:relative;z-index:1}
+h2{font-size:18px;margin:0;font-variant-numeric:tabular-nums}.tag{background:#e5f4f1;color:#04645e;padding:4px 9px;border-radius:7px;font-size:12px;font-weight:650}
+.tag.alt{background:#fef0e3;color:#8b451c}
+canvas{display:block;width:100%;height:clamp(255px,33vw,385px);touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#f4f8fa,#fff 71%)}
+canvas:active{cursor:grabbing}.cap{background:#f9fbfc;border-top:1px solid #e1eaef;padding:11px 16px 13px;min-height:84px}
+strong.number{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.4px;margin-right:10px}
+.cap b{font-size:13px}.cap small{display:block;margin-top:3px}
+.legend{gap:9px 17px;margin:13px 0;font-size:12px;font-weight:600;line-height:1.2}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 0}.note{font-size:13px;color:#415c70;max-width:1130px;margin:8px 0}
+summary{cursor:pointer;color:#154e65;font-weight:650;font-size:13px}
+#badge{font-size:12px;font-weight:700;color:#9c4a0b}label{cursor:pointer}input{accent-color:#007d74;vertical-align:middle}
+@media(max-width:710px){main{padding:11px}.grid{grid-template-columns:1fr}.controls>div:last-child{margin:0}.cap{min-height:0}canvas{height:270px}.row{gap:3px}h2{font-size:16px}.controls{gap:8px}article .row{padding:11px 11px 0}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">IGF1R (P08069), домен L2</div><h1>Локальные контакты в цепи A</h1></div><div><div class="sub" id="intro">Две рентгеновские структуры</div><div id="badge"></div></div></header>
+<div class="controls">
+<div><span class="lab">Позиция в P08069</span><div class="tools"><button id="s431" class="on">Arg461</button><button id="s407">Arg437</button></div></div>
+<div><label class="lab" for="neighbor">Сосед</label><select id="neighbor"></select></div>
+<div><label class="lab" for="metric">Минимум</label><select id="metric"><option value="all">Тяжёлые атомы</option><option value="no">N-O боковых цепей</option></select></div>
+<div id="modelCtl" hidden><label class="lab" for="rank">Боковая цепь</label><select id="rank"></select></div>
+<div class="tools"><button id="less" aria-label="Отдалить">−</button><button id="more" aria-label="Приблизить">+</button><button id="reset">Сброс</button></div></div>
+<div class="grid">
+<article><div class="row"><h2>5U8R, цепь A</h2><span class="tag">Без IGF-1</span></div><canvas id="R" aria-label="Первая структура, вращение мышью"></canvas><div class="cap" id="rInfo"></div></article>
+<article><div class="row"><h2>5U8Q, цепь A</h2><span class="tag alt">IGF-1 в кристалле</span></div><canvas id="Q" aria-label="Вторая структура, вращение мышью"></canvas><div class="cap" id="qInfo"></div></article>
+</div>
+<div class="legend"><span><i class="dot" style="background:#00877c"></i>Изучаемая позиция</span><span><i class="dot" style="background:#ce641f"></i>Сосед</span><span><i class="dot" style="background:#325eca"></i>Азот</span><span><i class="dot" style="background:#d73246"></i>Кислород</span><span>Пунктир показывает расстояние</span><label><input id="context" type="checkbox" checked> Остальные соседи при 5 Å</label></div>
+<p class="note" id="exp"></p>
+<p class="note">Перетаскивание вращает обе структуры. Колесо меняет масштаб. В списке указаны номера предшественника и авторские номера в PDB.</p>
+<details><summary>Как устроено сравнение</summary>
+<p class="note">Обе структуры показаны по координатам цепи A в первой модели PDB. Для общего ракурса совмещены 161 Cα домена L2 (P08069, 330-490). Лиганд и другие цепи скрыты. Расстояния вычисляются внутри каждой структуры. У повёрнутых объектов они сохраняются. Связи внутри остатка показаны по геометрической близости.</p>
+<p class="note">Список соседей объединяет контакты обеих исходных структур при 5 Å. Ближайшие по последовательности позиции ±1 исключены. Для моделей в списке остаются те же партнёры. Полный набор пар для моделей PyMOL приведён в L2/tables/rotamer_pairs.csv. Линия между атомами не определяет химическую связь или её энергию.</p>
+<p class="note">Исходные записи RCSB PDB 5U8R и 5U8Q, ревизия 2.2. Просмотр для проверки данных, без создания иллюстраций для публикации.</p></details>
+</main><script>
+const D=/*DATA*/null;
+const el=id=>document.getElementById(id), A=D['5U8R'],B=D['5U8Q'], back=['N','CA','C','O','OXT'];
+let site=431,part=405,mode='all',rank=0,zoom=1,angle=0,tilt=0,spin=0;
+const sub=(x,y)=>x.map((a,i)=>a-y[i]),mid=(x,y)=>x.map((a,i)=>(a+y[i])/2),dist=(x,y)=>Math.hypot(...sub(x,y)), name=(r,n)=>r.aa[0]+r.aa.slice(1).toLowerCase()+(+n+30);
+function nearest(a,b,how='all'){
+ let best={d:Infinity};
+ for(const [x,p] of Object.entries(a.a))for(const [y,q] of Object.entries(b.a)){
+ if(back.includes(x)||(how==='no'&&(!['NE','NH1','NH2'].includes(x)||!['OD1','OD2','OE1','OE2'].includes(y))))continue;
+ let d=dist(p,q);if(d<best.d)best={x,y,p,q,d};
+ }return best}
+const target=d=>rank?d.m[site].find(o=>o.key==rank).res:d.wt[site];
+function nbrs(d,t){return Object.keys(d.wt).map(Number).filter(n=>Math.abs(n-site)>1&&nearest(t,d.wt[n]).d<=5)}
+function init(n){
+ site=n;rank=0;mode='all';el('metric').value=mode;
+ const pts=[...new Set([A,B].flatMap(d=>nbrs(d,d.wt[n])))].sort((a,b)=>a-b);
+ el('neighbor').replaceChildren(...pts.map(i=>new Option(name(A.wt[i],i)+' (PDB A'+i+')',i)));
+ part=n==431?405:374;el('neighbor').value=part;
+ const ranks=A.m[n].map(m=>m.key).filter(k=>B.m[n].some(m=>m.key==k));
+ el('modelCtl').hidden=!ranks.length;
+ el('rank').replaceChildren(new Option('Исходная Arg','0'),...ranks.map(i=>new Option((n==431?'Leu':'His')+' (модель '+i+')',i)));
+ for(const i of [407,431]){el('s'+i).classList.toggle('on',n===i);el('s'+i).setAttribute('aria-pressed',String(n===i))}
+ refresh()
+}
+function rotate(a){
+ let [x,y,z]=a,c=Math.cos(angle),s=Math.sin(angle),u=x*c-z*s,v=x*s+z*c;
+ c=Math.cos(tilt);s=Math.sin(tilt);let w=y*c-v*s;
+ return [u*Math.cos(spin)-w*Math.sin(spin),u*Math.sin(spin)+w*Math.cos(spin),y*s+v*c]
+}
+function refresh(){
+ const ok=!rank&&['ASP','GLU'].includes(A.wt[part].aa);el('metric').options[1].disabled=!ok;
+ if(!ok){mode='all';el('metric').value=mode}
+ const pts=[A,B].map(d=>nearest(target(d),d.wt[part],mode));
+ let [dx,dy,dz]=mid(...pts.map(b=>sub(b.q,b.p)));angle=-Math.atan2(dz,dx);tilt=.20;spin=0;let v=rotate([dx,dy,dz]);spin=-Math.atan2(v[1],v[0]);zoom=1;
+ el('badge').textContent=rank?'Модель '+(site==431?'R431L':'R407H')+', состояние PyMOL '+rank:'Исходная структура без замен';
+ el('exp').textContent=(mode==='no'?'Измеряется минимум между атомами NE, NH1, NH2 аргинина и кислородами карбоксилата Asp или Glu.':'Измеряется минимум от тяжёлых атомов боковой цепи до любого тяжёлого атома соседа, включая его основную цепь.')+' В цепи A по нумерации PDB это позиции '+site+' и '+part+'.';
+ draw()
+}
+function draw(){paint(A,'R','rInfo');paint(B,'Q','qInfo')}
+function paint(d,id,info){
+ let c=el(id),cx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,k=Math.min(devicePixelRatio||1,2);
+ if(!w||!h)return;
+ c.width=w*k;c.height=h*k;cx.scale(k,k);
+ const a=target(d),b=d.wt[part],v=nearest(a,b,mode),center=mid(a.a.CA,b.a.CA);
+ const size=Math.max(...[a,b].flatMap(r=>Object.values(r.a).map(q=>dist(q,center))));
+ const scale=Math.min(w*.41,h*.42)/size*zoom;
+ const to=q=>{const [x,y,z]=rotate(sub(q,center));return [w/2+x*scale,h/2+y*scale,z]};
+ const line=(u,v,col,r)=>{cx.beginPath();cx.moveTo(u[0],u[1]);cx.lineTo(v[0],v[1]);cx.strokeStyle=col;cx.lineWidth=r;cx.lineCap='round';cx.stroke()};
+ const col=(s,color)=>({N:'#325eca',O:'#d73246',S:'#ac8212'}[s[0]]||color);
+ function res(r,color,faint){
+  const at=Object.entries(r.a),items=[];
+  for(const [key,p] of at){let q=to(p),clr=col(key,color);
+   for(const [k2,t] of at)if(k2>key&&dist(t,p)<(key[0]=='S'||k2[0]=='S'?1.95:1.79)){
+    const end=to(t),m=mid(q,end);
+    items.push({z:m[2],f:()=>{line(q,m,faint?'#9caebe':clr,faint?1.8:5.7);line(m,end,faint?'#9caebe':col(k2,color),faint?1.8:5.7)}})}
+   items.push({z:q[2]+.3,f:()=>{const rad=faint?2.45:Math.max(4.6,Math.min(8.5,scale*.33));cx.beginPath();cx.arc(q[0],q[1],rad,0,Math.PI*2);let g=cx.createRadialGradient(q[0]-rad*.32,q[1]-rad*.34,rad*.02,q[0],q[1],rad);g.addColorStop(0,'#ffffff');g.addColorStop(.58,clr);g.addColorStop(1,clr);cx.fillStyle=faint?'#9caebe':g;cx.fill();cx.strokeStyle='white';cx.lineWidth=.85;cx.stroke()}})
+  }items.sort((a,b)=>a.z-b.z).forEach(it=>it.f())
+ }
+ if(el('context').checked){cx.globalAlpha=.35;for(const n of nbrs(d,a))if(n!==part)res(d.wt[n],'#b5c5ce',true);cx.globalAlpha=1}
+ res(a,'#00877c');res(b,'#ce641f');
+ let p=to(v.p),q=to(v.q);cx.setLineDash([4,5]);line(p,q,'#243245',2);cx.setLineDash([]);
+ for (const [t,color] of [[p,'#007366'],[q,'#b44c10']]){cx.beginPath();cx.arc(t[0],t[1],9.5,0,Math.PI*2);cx.strokeStyle=color;cx.lineWidth=1.6;cx.stroke()}
+ const taken=[],atoms=[a,b].flatMap(r=>Object.values(r.a).map(to));
+ function mark(t,msg,color,above){
+  cx.font='600 12px system-ui';let width=cx.measureText(msg).width+14;
+  let best=null;
+  for(let dy of [-1,1])for(let r of [42,65,91,119,150])for(let dx of [0,.5,-.5,1,-1,1.35,-1.35]){
+    let x=Math.max(width/2+4,Math.min(w-width/2-4,t[0]+r*dx)), y=t[1]+dy*r;
+    if(y<16||y>h-16)continue;
+    let score=r+Math.abs(dx)*16+(above===(dy<0)?0:21);
+    for(let pt of atoms)if(Math.abs(pt[0]-x)<width/2+10&&Math.abs(pt[1]-y)<21)score+=500;
+    for(let pt of taken)if(Math.abs(pt[0]-x)<width+7&&Math.abs(pt[1]-y)<25)score+=1000;
+    if(!best||score<best[0])best=[score,x,y];
+  }
+  if(best){let [,x,y]=best;taken.push([x,y]);line(t,[x,y],color,1);label(x,y-10,msg,color)}
+ }
+ function label(x,y,msg,color){cx.font='600 12px system-ui';let width=cx.measureText(msg).width+14;x=Math.min(w-width-3,Math.max(3,x-width/2));y=Math.min(h-23,Math.max(5,y));cx.fillStyle='rgba(255,255,255,.94)';cx.fillRect(x,y,width,21);cx.fillStyle=color;cx.fillText(msg,x+7,y+15)}
+ mark(p,name(a,site)+' '+v.x,'#006d63',true);mark(q,name(b,part)+' '+v.y,'#ac450e',false);
+ el(info).innerHTML='<strong class="number">'+v.d.toFixed(2).replace('.',',')+' Å</strong><b>'+name(a,site)+' '+v.x+' - '+name(b,part)+' '+v.y+'</b><small>Номера в цепи A по PDB, '+site+' и '+part+', '+(mode==='no'?'N-O боковых цепей':'минимум по тяжёлым атомам')+'</small>'
+}
+el('s407').onclick=()=>init(407);el('s431').onclick=()=>init(431);
+el('neighbor').onchange=e=>{part=Number(e.target.value);refresh()};el('rank').onchange=e=>{rank=Number(e.target.value);refresh()};
+el('metric').onchange=e=>{mode=e.target.value;refresh()};el('context').onchange=draw;el('reset').onclick=refresh;
+function magnify(f){zoom=Math.max(.56,Math.min(3,zoom*f));draw()}el('more').onclick=()=>magnify(1.17);el('less').onclick=()=>magnify(.85);
+for(const c of document.querySelectorAll('canvas')){
+ let pt=null;c.onpointerdown=e=>{pt=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!pt)return;angle+=(e.clientX-pt[0])*.012;tilt+=(e.clientY-pt[1])*.012;pt=[e.clientX,e.clientY];draw()};
+ c.onlostpointercapture=()=>pt=null;c.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))}
+}
+window.addEventListener('resize',draw);init(431);
+</script></body></html>

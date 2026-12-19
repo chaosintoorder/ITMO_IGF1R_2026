@@ -1,0 +1,43 @@
+feature,start_P08069,end_P08069,note
+Signal,1,30,
+Chain,31,736,Insulin-like growth factor 1 receptor alpha chain
+Chain,741,1367,Insulin-like growth factor 1 receptor beta chain
+Topological domain,741,935,Extracellular
+Transmembrane,936,959,Helical
+Topological domain,960,1367,Cytoplasmic
+Domain,491,609,Fibronectin type-III 1
+Domain,610,708,Fibronectin type-III 2
+Domain,735,828,Fibronectin type-III 3
+Domain,834,927,Fibronectin type-III 4
+Domain,999,1274,Protein kinase
+Glycosylation,51,51,N-linked (GlcNAc...) asparagine
+Glycosylation,102,102,N-linked (GlcNAc...) asparagine
+Glycosylation,135,135,N-linked (GlcNAc...) asparagine
+Glycosylation,244,244,N-linked (GlcNAc...) asparagine
+Glycosylation,314,314,N-linked (GlcNAc...) asparagine
+Glycosylation,417,417,N-linked (GlcNAc...) asparagine
+Glycosylation,438,438,N-linked (GlcNAc...) asparagine
+Glycosylation,534,534,N-linked (GlcNAc...) asparagine
+Glycosylation,607,607,N-linked (GlcNAc...) asparagine
+Glycosylation,622,622,N-linked (GlcNAc...) asparagine
+Glycosylation,640,640,N-linked (GlcNAc...) asparagine
+Glycosylation,747,747,N-linked (GlcNAc...) asparagine
+Glycosylation,756,756,N-linked (GlcNAc...) asparagine
+Glycosylation,764,764,N-linked (GlcNAc...) asparagine
+Glycosylation,900,900,N-linked (GlcNAc...) asparagine
+Glycosylation,913,913,N-linked (GlcNAc...) asparagine
+Disulfide bond,33,52,
+Disulfide bond,150,178,
+Disulfide bond,182,205,
+Disulfide bond,192,211,
+Disulfide bond,215,224,
+Disulfide bond,219,230,
+Disulfide bond,231,239,
+Disulfide bond,235,248,
+Disulfide bond,251,260,
+Disulfide bond,264,276,
+Disulfide bond,282,303,
+Disulfide bond,307,321,
+Disulfide bond,324,328,
+Disulfide bond,332,353,
+Disulfide bond,455,488,

@@ -1,0 +1,15 @@
+{
+  "PyMOL": "3.2.0a",
+  "wheel": "3.2.0a0.post5859",
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "selection": "first three library states or all if fewer, no score selection",
+  "fixed": "all observed chain A heavy atoms except target side chain, in the WT reference frame",
+  "user_run_UTC": "2026-12-17T19:52:09.597091+00:00",
+  "library_files": {
+    "sc_bb_ind.pkl": "383c374a4d71b47fa1b27789c2c6011865b62d9b1414b866c3ae98b4eb677948",
+    "sc_bb_dep.pkl": "b316303cfb66c16808d729592999dcb6127e7e84da70a90f4855a3d5fabeebfb",
+    "sc_library.pkl": "7b36796c015f61322df972a15ae429e4d8eab5e9aa591c3ed8c89286b2bd107f"
+  }
+}

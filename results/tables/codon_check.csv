@@ -1,0 +1,6 @@
+alias,candidate,ref_codon,alt_codon,ref_aa,alt_aa
+A37T,c.199G>A,GCC,ACC,A,T
+R407H,c.1310G>A,CGC,CAC,R,H
+R431L,c.1382G>T,CGC,CTC,R,L
+R739Q,c.2216G>A,CGG,CAG,R,Q
+D1135E,c.3405C>G,GAC,GAG,D,E

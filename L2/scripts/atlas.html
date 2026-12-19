@@ -1,0 +1,342 @@
+[hidden]{display:none!important}
+:root{--ink:#132f43;--accent:#00766e;--muted:#4e687b}
+nav{display:flex;align-items:center;gap:6px;max-width:1280px;padding:14px 24px 0;margin:auto;flex-wrap:wrap}
+nav .brand{margin-right:auto;display:inline-flex;align-items:center;gap:11px;font-size:17px;font-weight:780;letter-spacing:-.4px}
+nav svg{width:32px;height:32px}
+nav button{min-height:36px;border:1px solid transparent;color:#4f6472;background:transparent}
+nav button.on{background:#123548}
+#atlas{padding-top:16px}
+#atlas .grid{grid-template-columns:minmax(0,1fr) 276px;gap:12px}
+#atlas article{border-radius:16px;box-shadow:0 2px 6px #19344a05}
+#atlas .controls{margin:0;padding:14px 16px 0;gap:8px;align-items:center}
+#atlas .controls button,#atlas select{min-height:32px;font-size:12px;padding:7px 10px}
+#atlas #molecule{width:100%;height:clamp(408px,56vh,660px);background:white;display:block;touch-action:none}
+#atlas .side{padding:16px;display:flex;flex-direction:column;gap:13px;font-size:12px}
+#atlas .side h2{font-size:14px}#atlas p{margin:5px 0;color:#446175;line-height:1.45}
+#atlas .fine{font-size:11.5px;color:#526c7f}
+#atlas #focus{border-top:1px solid #dfe9ed;padding-top:10px}
+#atlas #sites{display:grid;grid-template-columns:1fr;gap:4px}
+#atlas .pick{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:#f4f7f9;font-size:12px;padding:7px 10px}
+#atlas .pick[aria-pressed=true]{border-color:#168278;background:#e8f6f4}
+#atlas button:disabled{opacity:.52;cursor:default}
+#atlas .pick:hover:not(:disabled),#atlas .chip:hover{border-color:var(--accent)}
+#atlas .pick span:last-child{font-weight:550;font-size:11.5px}
+#atlas .pick b{font-variant-numeric:tabular-nums}
+#atlas #switchLocal{background:#f4faf9;color:#006e68;border-color:#badcd6;font-size:12px;width:100%;padding:6px}
+#atlas .legend{border-top:1px solid #e4ecf1;padding:11px 14px;gap:3px 6px;margin:0}
+#atlas .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;font-size:11.5px;min-height:26px;padding:4px 6px;font-weight:600;background:white}
+#atlas .chip[aria-pressed=true]{border-color:#7893a3;background:#eff6fa}
+.swatch{width:11px;height:11px;border-radius:4px;display:inline-block;flex:none}
+#atlas .meter{align-items:center;display:flex;gap:11px;padding:0 16px 10px;font-size:11.5px;color:#50697c;flex-wrap:wrap}
+#atlas #hoverPos{font-weight:700;color:#126560;margin-left:auto}
+#atlas .export{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+#atlas .export button{flex-grow:1;min-height:34px;padding:6px;font-size:12px}
+#atlas #saveImage{color:white;background:#066c68;border-color:#066c68}
+#atlas .headRow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+#atlas .headRow .sub{max-width:405px}
+#atlas summary{padding:7px 0}
+#atlas details{margin-top:5px;font-size:12px}
+#atlas a{color:#006e6a}
+#atlas #paet{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:11.5px;width:100%;margin:5px 0;text-align:center}
+#atlas #paet th,#atlas #paet td{padding:3px;font-weight:600;border:2px solid white}
+#atlas .box{font-size:12px;padding:9px 13px;background:#edf5f5;color:#26485a;border-radius:9px}
+#atlas #focus b{color:#006c67}
+@media(max-width:890px){#atlas .grid{grid-template-columns:minmax(0,1fr) 230px}#atlas .side{padding:12px;gap:9px}#atlas .controls{gap:4px;padding:10px 8px}main{padding:13px}}
+@media(max-width:730px){nav{padding:11px 10px 0;gap:4px}nav button{font-size:11px;padding:6px 7px;min-height:31px}nav .brand{font-size:14px;gap:5px}nav svg{width:24px}#atlas .grid{grid-template-columns:1fr}#atlas #molecule{height:400px}#atlas .side{gap:10px}#atlas #sites{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}#atlas .pick{padding:6px}#atlas .headRow{margin-bottom:10px}#atlas .controls button,#atlas select{font-size:11px;padding:6px}#atlas .chip{font-size:11px}#atlas #paet{max-width:340px}}
+<!--SPLIT-->
+<nav aria-label="Представление структуры">
+<span class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#13374a"/><path d="M7 9Q14 9 14 15L14 23Q14 29 20 24L26 11" stroke="#68ddd0" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="25" cy="10" r="3.3" fill="#ffb571"/><circle cx="8" cy="9" r="2.5" fill="#fff"/></svg>IGF1R</span>
+<button id="goAF" class="on">Весь белок</button><button id="goX">Рецептор и IGF-1</button><button id="goL">Контакты L2</button>
+</nav>
+<main id="atlas">
+<div class="headRow"><div><div class="eyebrow" id="overline"></div><h1 id="atlasTitle"></h1></div><div class="sub" id="short"></div></div>
+<div class="grid">
+<article>
+<div class="controls">
+<select id="colour" aria-label="Окраска структуры"><option value="regions">Участки белка</option><option value="chains">Цепи и процессинг</option><option value="conf">Уверенность pLDDT</option></select>
+<select id="marks" aria-label="Подписи"><option value="sites">Позиции и концы</option><option value="ends">Границы цепей</option><option value="domains">Названия участков</option><option value="none">Без подписей</option></select>
+<div class="tools"><button id="zMinus" aria-label="Отдалить">−</button><button id="zPlus" aria-label="Приблизить">+</button><button id="turn">90°</button><button id="home">Сброс</button></div>
+</div>
+<canvas id="molecule" tabindex="0" aria-label="Карта IGF1R. Перетаскивание и стрелки вращают структуру, плюс и минус меняют масштаб."></canvas>
+<div class="meter"><span>Вращение мышью, масштаб колесом</span><span id="hoverPos"></span></div>
+<div class="legend" id="regionLegend"></div>
+</article>
+<article class="side">
+<div><h2>Позиции вариантов</h2><p class="fine" id="siteHint"></p></div>
+<div id="sites"></div>
+<div id="focus" aria-live="polite"></div>
+<button id="switchLocal">Открыть пару в L2 →</button>
+<div id="uncert"></div>
+<div class="export"><button id="saveImage">Сохранить PNG</button><button id="saveCamera">Сохранить ракурс</button><button id="readCamera">Открыть ракурс</button><input id="cameraFile" type="file" accept=".json" hidden></div>
+<div class="fine" id="expHint" role="status"></div>
+</article>
+</div>
+<details><summary>Как читать карту и повторить ракурс</summary>
+<p>На ленте показана сглаженная трасса Cα. Положение маркеров и всплывающие значения взяты из исходных координат Cα. Цветное выделение отмечает позицию референсной последовательности, буква после номера указывает вариант. Маркеры видны сквозь ленту. Выбор в легенде приглушает остальные области. Щелчок по строке варианта выделяет остаток. Увеличение остаётся центрированным на выбранной позиции. Клавиша Home возвращает общий вид.</p>
+<p>Вкладка «Весь белок» показывает предсказанный предшественник P08069. Интервалы в нумерации предшественника включают обе границы. Сигнальный пептид занимает позиции 1-30. Зрелые цепи α и β соответствуют 31-736 и 741-1367. Участок RKRR 737-740 выделен отдельно. Границы L1, CR, L2 соответствуют рабочему делению на 31-180, 181-329 и 330-490. Область фибронектина III объединена в один интервал 491-927 с отдельным выделением RKRR. TM обозначает трансмембранный сегмент. Значения pLDDT взяты из поля B в модели AlphaFold. PAE приведена для пяти позиций. Пространственная близость областей с высокой PAE ненадёжна.</p>
+<p>Вкладка «Рецептор и IGF-1» показывает только наблюдаемые координаты цепей A и B в сборке 1 кристаллической структуры 5U8Q, модель 1. Основная копия A/1 окрашена по участкам. A/2 приглушена. Лиганд B показан для операторов 1 и 2. Пропуски не соединены. Цепи антитела, вода и гликаны скрыты. Номера рецептора равны авторским номерам A плюс 30 для показанных позиций. Две симметричные копии относятся к одной записи. Их число не определяет стехиометрию в организме.</p>
+<p>Файл JSON хранит ракурс, масштаб, способ окраски и выбранную позицию. Его можно загрузить кнопкой «Открыть ракурс». Изображение PNG сохраняет текущий вид и масштабную линейку.</p>
+<p><a href="https://alphafold.ebi.ac.uk/entry/P08069" target="_blank" rel="noopener">AlphaFold DB, AF-P08069-F1 v6</a>, Google DeepMind и EMBL-EBI, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Адаптация координат и уверенности. <a href="https://www.uniprot.org/uniprotkb/P08069/entry" target="_blank" rel="noopener">UniProtKB P08069</a>, запись 262, последовательность 1. <a href="https://www.ncbi.nlm.nih.gov/books/NBK6192/" target="_blank" rel="noopener">Границы L1 и L2</a>. <a href="https://www.rcsb.org/structure/5U8Q" target="_blank" rel="noopener">RCSB PDB 5U8Q</a>, редакция 2.2. Исходные данные проверены 17.12.2026.</p>
+</details>
+</main>
+<script>
+(()=>{
+'use strict';
+const M=/*MODEL*/null;
+const $=i=>document.getElementById(i), c=$('molecule'), ink='#133449',coral='#c54c23',purple='#993e83',green='#006e6b';
+const sites=[['A37T','A67T','Ala67Thr','L1'],['R407H','R437H','Arg437His','L2'],['R431L','R461L','Arg461Leu','L2'],['R739Q','R739Q','Arg739Gln','RKRR'],['D1135E','D1135E','Asp1135Glu','Kinase']];
+const region=[['Signal 1-30','#cf9020'],['L1 31-180','#3262ab'],['CR 181-329','#815baa'],['L2 330-490','#008378'],['FnIII 491-927*','#547d9c'],['RKRR 737-740','#df5f22'],['TM 936-959','#25384e'],['Kinase 999-1274','#25715f'],['Other','#a7b5c5']];
+const chains=[region[0],['α 31-736','#2678a4'],region[5],['β 741-1367','#168476']];
+const conf=[['>90, Very high','#1557bc'],['70-90, Confident','#34aeda'],['>50 to <70, Low','#edb82d'],['≤50, Very low','#e86b25']];
+const lig=['IGF-1 (B/1, B/2)','#b33877'], second=['A/2','#bdc8d2'];
+const minus=(a,b)=>a.map((x,k)=>x-b[k]),add=(a,b)=>a.map((x,k)=>x+b[k]),mul=(a,r)=>a.map(x=>x*r),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),unit=a=>mul(a,1/(Math.hypot(...a)||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const clamp=(x,l,h)=>Math.max(l,Math.min(x,h)), blend=(p,q,t)=>p.map((x,i)=>x+t*(q[i]-x));
+const idOf=n=>n<=30?0:n<=180?1:n<=329?2:n<=490?3:n>=737&&n<=740?5:n<=927?4:n>=936&&n<=959?6:n>=999&&n<=1274?7:8;
+const band=p=>p>90?0:p>=70?1:p>50?2:3;
+const cp=n=>n<=30?0:n<=736?1:n<=740?2:3;
+let view='af',how='regions',labels='sites',hi=null,sel=null,scale=1,yaw=0,pitch=0,roll=0,active,projected=[],drag=null,needs=false;
+function tr(v,op){return op.map(row=>dot(v,row))}
+function chain(list,k,op=0){
+  return list.map(row=>({n:row[0],p:tr(row.slice(1,4),M.ops[op]),conf:row[4],co:tr(row.slice(5,8),M.ops[op]),aa:row[8],key:k}));
+}
+function model(strands){
+ const atoms=strands.flat(),main=strands[0],ref=new Map(main.map(t=>[t.n,t])),parts=[],seg=[];
+ for (const strand of strands){
+  let group=[];
+  for(const a of strand){
+   let prev=group[group.length-1];
+   if(prev&&(a.n!==prev.n+1||Math.hypot(...minus(a.p,prev.p))>4.5)){parts.push(group);group=[]}
+   group.push(a);
+  }
+  if(group.length)parts.push(group)
+ }
+ for(const s of parts){
+  if(s.length<2)continue;
+  const get=(i)=>s[clamp(i,0,s.length-1)], dirs=[],pts=[];
+  for(let i=0;i<s.length;i++){
+    let t=unit(minus(get(i+1).p,get(i-1).p)),b=get(i).co;
+    let d=unit(minus(b,mul(t,dot(t,b))));
+    if(Math.hypot(...d)<.5)d=dirs[i-1]||[0,0,1];
+    if(i>0&&dot(dirs[i-1],d)<0)d=mul(d,-1);
+    dirs.push(d);
+    pts.push((i===0||i===s.length-1)?get(i).p:blend(get(i).p,blend(get(i-1).p,get(i+1).p,.5),.40));
+  }
+  let dir=dirs.map((v,i)=>unit(add(mul(v,2),add(dirs[i-1]||v,dirs[i+1]||v))));
+  for(let i=0;i<s.length-1;i++){
+   const a=pts[i-1]||pts[i],b=pts[i],d=pts[i+1],e=pts[i+2]||d;
+   let last=null;
+   for(let j=0;j<=4;j++){
+    const u=j/4,v=u*u,w=v*u;
+    const pos=b.map((x,k)=>.5*(2*x+(-a[k]+d[k])*u+(2*a[k]-5*x+4*d[k]-e[k])*v+(-a[k]+3*x-3*d[k]+e[k])*w));
+    const dx=unit(blend(dir[i],dir[i+1],u)),wth=(s[i].key[0]==='B'?1.41:1.19);
+    const r={p:pos,l:minus(pos,mul(dx,wth)),r:add(pos,mul(dx,wth))};
+    if(last)seg.push({a:last,b:r,atom:get(i+(j>2?1:0)),normal:unit(cross(minus(r.p,last.p),dx))});
+    last=r;
+   }
+  }
+ }
+ return{strands,atoms,main,ref,seg}
+}
+const models={af:model([chain(M.af,'A')]),x:model([chain(M.rec,'A/1'),chain(M.rec,'A/2',1),chain(M.lig,'B/1'),chain(M.lig,'B/2',1)])};
+function list(){
+ if(view==='x')return [region[1],region[2],region[3],['FnIII*','#547d9c'],['Other','#a7b5c5'],second,lig];
+ return how==='regions'?region:how==='chains'?chains:conf
+}
+function idx(a){
+ if(view==='x')return a.key[0]==='B'?6:a.key==='A/2'?5:({1:0,2:1,3:2,4:3}[idOf(a.n)]??4);
+ return how==='regions'?idOf(a.n):how==='chains'?cp(a.n):band(a.conf)
+}
+function matrix(){
+ const ca=Math.cos(yaw),sa=Math.sin(yaw),ct=Math.cos(pitch),st=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
+ return p=>{let x=p[0]*ca+p[2]*sa,z=p[2]*ca-p[0]*sa,y=p[1]*ct-z*st;
+ return [cr*x-sr*y,sr*x+cr*y,p[1]*st+z*ct]}
+}
+const font='Arial, sans-serif';
+function line(g,a,b,col,lw){
+ g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokeStyle=col;g.lineWidth=lw;g.stroke()
+}
+function badge(g,x,y,r,col){
+ g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.fillStyle=col;g.fill();g.strokeStyle='white';g.lineWidth=1.8;g.stroke()
+}
+function tint(col,light,fog){
+ let n=parseInt(col.slice(1),16);
+ return 'rgb('+[16,8,0].map(x=>Math.round(clamp(((n>>x)&255)*light*(1-fog)+255*fog,0,255))).join(',')+')'
+}
+function render(g,w,h,exp=false){
+ const pal=list(),rot=matrix(),xyz=active.atoms.map(a=>rot(a.p)),hi3=[0,1,2].map(j=>Math.max(...xyz.map(r=>r[j]))),lo=[0,1,2].map(j=>Math.min(...xyz.map(r=>r[j])));
+ const small=w<510,side=small?62:93;
+ let center=blend(lo,hi3,.5),size=Math.min((w-2*side-24)/(hi3[0]-lo[0]),(h-66)/(hi3[1]-lo[1]))*scale;
+ if(sel&&scale>1)center=blend(center,rot(active.ref.get(sel).p),Math.min(1,(scale-1)*.86));
+ function transform(p){let t=rot(p);return [w/2+(t[0]-center[0])*size,h/2-2-(t[1]-center[1])*size,t[2]]}
+ const arr=active.seg.map(a=>({a,z:rot(a.a.p)[2]+rot(a.b.p)[2]})).sort((a,b)=>a.z-b.z);
+ let colors=pal.map(a=>a[1]);
+ g.fillStyle='#fff';g.fillRect(0,0,w,h);g.lineJoin='round';g.lineCap='round';
+ for(const {a,z} of arr){
+  const u=transform(a.a.p),v=transform(a.b.p);
+  if(u[0]<-50||u[0]>w+50||u[1]<-50||u[1]>h+50)continue;
+  const i=idx(a.atom),fade=hi!==null&&hi!==i;
+  const d=rot(a.normal),facing=d[2]<0?mul(d,-1):d;
+  const light=.66+.47*Math.max(0,dot(facing,[-.34,.53,.78])),depth=(hi3[2]-z*.5)/(hi3[2]-lo[2]);
+  const fill=tint(colors[i],light,fade?.88:depth*.20);
+  let quad=[transform(a.a.l),transform(a.a.r),transform(a.b.r),transform(a.b.l)];
+  line(g,u,v,fill,Math.max(1.05,size*.6));
+  g.beginPath();g.moveTo(quad[0][0],quad[0][1]);for(let k=1;k<4;k++)g.lineTo(quad[k][0],quad[k][1]);g.closePath();
+  g.lineWidth=.85;g.strokeStyle=fill;g.stroke();g.fillStyle=fill;g.fill();
+ }
+ const tags=[];
+ function tag(a,t,color,note=''){
+  if(!a)return;
+  let p=transform(a.p);
+  if(p[0]<1||p[0]>w-1||p[1]<1||p[1]>h-1)return;
+  tags.push({p,t,color,note,id:a.n,chosen:sel===a.n&&a.key[0]==='A'})
+ }
+ if(labels==='sites'){
+  M.sites.forEach((v,i)=>tag(active.ref.get(v),sites[i][1],i===1||i===2?coral:purple));
+  if(view==='af'){tag(active.ref.get(1),(exp?'Met1 (N)':'N-конец Met1'),ink);tag(active.ref.get(1367),(exp?'Cys1367 (C)':'C-конец Cys1367'),ink)}
+  else{tag(active.ref.get(31),'Glu31',ink);tag(active.ref.get(930),'Tyr930',ink)}
+ }else if(labels==='ends'){
+  if(view==='af')for(const [v,t] of [[1,(exp?'Met1 (N)':'N-конец Met1')],[31,(exp?'Glu31 (α N)':'α N-конец Glu31')],[736,(exp?'Glu736 (α C)':'α C-конец Glu736')],[741,(exp?'Asp741 (β N)':'β N-конец Asp741')],[1367,(exp?'Cys1367 (β C)':'β C-конец Cys1367')]])tag(active.ref.get(v),t,ink);
+  else{tag(active.ref.get(31),'Glu31',ink);tag(active.ref.get(930),'Tyr930',ink)}
+ }else if(labels==='domains'){
+  for(const [a,b,t] of [[1,30,'Signal'],[31,180,'L1'],[181,329,'CR'],[330,490,'L2'],[491,927,'FnIII'],[737,740,'RKRR'],[936,959,'TM'],[999,1274,'Kinase'],[1275,1367,'C-tail']]){
+   const rows=active.main.filter(row=>row.n>=a&&row.n<=b);
+   if(rows.length){
+    const mean=mul(rows.reduce((acc,row)=>add(acc,row.p),[0,0,0]),1/rows.length);
+    tag(rows.sort((x,y)=>Math.hypot(...minus(x.p,mean))-Math.hypot(...minus(y.p,mean)))[0],t,ink)
+   }
+  }
+ }
+ if(view==='x'&&labels!=='none'){
+  active.strands.slice(2).forEach(str=>tag(str[Math.floor(str.length/2)],str[0].key+' IGF-1',lig[1]))
+ }
+ if(sel&&labels!=='none'&&!tags.some(q=>q.chosen))tag(active.ref.get(sel),sites[M.sites.indexOf(sel)][1],coral);
+ if(!exp)projected=active.atoms.map(a=>({a,p:transform(a.p)}));
+ const gap=small?30:37;
+ for(let left of [true,false]){
+  const pts=tags.filter(t=>(t.p[0]<w/2)===left).sort((a,b)=>a.p[1]-b.p[1]);
+  let prev=11-gap;
+  for(let a of pts){a.y=Math.max(prev+gap,a.p[1],19);prev=a.y}
+  prev=h-42+gap;
+  for(const a of pts.slice().reverse()){a.y=Math.min(prev-gap,a.y);prev=a.y}
+  for(const a of pts){
+   let x=left?side: w-side,wa=small?9:13;
+   let end=[x,a.y],m=[x+(left?1:-1)*Math.max(3,Math.min(19,Math.abs(a.p[0]-x)*.6)),a.y];
+   for(const [co,lw] of [['#ffffffd9',3],[a.color,a.chosen?1.9:1]]){
+    line(g,a.p,m,co,lw);line(g,m,end,co,lw)
+   }
+   g.font=(a.chosen?'bold ':'600 ')+(small?10:13)+'px '+font;
+   g.textAlign=left?'left':'right';g.textBaseline='middle';
+   const tx=left?wa:w-wa;
+   g.lineWidth=3.7;g.strokeStyle='white';g.strokeText(a.t,tx,a.y);g.fillStyle=a.color;g.fillText(a.t,tx,a.y)
+  }
+ }
+ for(const a of tags){
+  badge(g,a.p[0],a.p[1],a.chosen?6.7:4.7,a.color);
+  if(a.chosen){g.beginPath();g.arc(a.p[0],a.p[1],10,0,Math.PI*2);g.strokeStyle=a.color;g.lineWidth=1.5;g.stroke()}
+ }
+ const length=[50,20,10,5,2,1].find(i=>i*size<Math.min(115,w*.24))||1,x=16,y=h-15,x2=x+length*size;
+ line(g,[x,y],[x2,y],ink,1.7);for(let z of [x,x2])line(g,[z,y-4],[z,y+4],ink,1.4);
+ g.font='600 11px '+font;g.textAlign='left';g.fillStyle=ink;g.textBaseline='middle';g.fillText(length+' Å',x2+7,y);
+ g.font='11px '+font;g.textAlign='right';g.fillStyle='#567084';g.fillText(view==='af'?'AF-P08069-F1 v6':'5U8Q, assembly 1',w-14,y)
+}
+function paint(){
+ if(view==='local'||!c.clientWidth)return;
+ const w=c.clientWidth,h=c.clientHeight,k=Math.min(2,window.devicePixelRatio||1);
+ c.width=w*k;c.height=h*k;
+ const g=c.getContext('2d');g.scale(k,k);render(g,w,h);
+}
+function tick(){if(!needs){needs=true;requestAnimationFrame(()=>{needs=false;paint()})}}
+function reset(){
+ [yaw,pitch,roll]=(view==='af'?[.75,.73,-.18]:[.06,1.48,0]);
+ scale=1;sel=null;hi=null
+}
+function fill(){
+ const isAF=view==='af';
+ $('overline').textContent=isAF?'AlphaFold DB, AF-P08069-F1 v6, модель мономера':'PDB 5U8Q, рентгеновская кристаллография, 3,27 Å';
+ $('atlasTitle').textContent=isAF?'Карта предшественника IGF1R':'Внеклеточная часть IGF1R и IGF-1';
+ $('short').textContent=isAF?'В предшественнике IGF1R 1367 аминокислот. Нумерация дана по записи UniProt P08069. Положение доменов относительно друг друга оценивают по PAE.':'Сборка 1. Цепь A соответствует рецептору, цепь B - IGF-1. Разрывы обозначают участки без экспериментальных координат.';
+ $('colour').value=how;$('colour').disabled=!isAF;$('marks').value=labels;
+ $('marks').options[1].textContent=isAF?'Границы цепей':'Края фрагмента';
+ $('siteHint').textContent=isAF?'Слева указаны названия из публикаций, справа - позиции в предшественнике P08069 и pLDDT по шкале от 0 до 100.':'Доступны только позиции с координатами Cα в цепи A. Маркеры вариантов стоят на A/1.';
+ const buttons=sites.map(([a,b],i)=>{
+  let n=M.sites[i],row=active.ref.get(n),m=document.createElement('button');m.className='pick';m.disabled=!row;
+  m.setAttribute('aria-pressed',String(n===sel));
+  m.innerHTML='<i class="swatch" style="border-radius:50%;background:'+(i===1||i===2?coral:purple)+'"></i><b>'+a+(a===b?'':' → '+b)+'</b><span>'+(!row?'нет Cα':isAF?row.conf.toFixed(2):'A'+(n-30))+'</span>';
+  m.onclick=()=>{sel=n===sel?null:n;hi=null;labels='sites';scale=1;fill();paint()};return m
+ });
+ $('sites').replaceChildren(...buttons);
+ const pal=list();
+ $('regionLegend').replaceChildren(...pal.map(([t,col],i)=>{
+  let b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',String(hi===i));b.innerHTML='<i class="swatch" style="background:'+col+'"></i>'+t;
+  b.onclick=()=>{hi=hi===i?null:i;fill();paint()};return b
+ }));
+ const k=M.sites.indexOf(sel);
+ $('switchLocal').hidden=!(sel===437||sel===461);
+ if(sel){
+  const a=active.ref.get(sel),v=sites[k];
+  $('focus').innerHTML='<b>p.'+v[2]+', '+v[3]+'</b><p>'+(isAF?'pLDDT '+a.conf.toFixed(2)+' / 100, '+['очень высокая','уверенная','низкая','очень низкая'][band(a.conf)]+' локальная уверенность.':'Цепь A, копия 1. Arg'+(sel-30)+' по автору. Геометрия кристалла до замены.')+'</p>'+(sel===67?'<p>A37T отмечен в позиции 67 при отсчёте от зрелой цепи. Историческая нумерация требует отдельного подтверждения.</p>':sel===739?'<p>Позиция попадает в удаляемый участок 737-740. У зрелой цепи этой позиции нет.</p>':'')
+ }else $('focus').innerHTML=isAF?'<b>Концы предшественника</b><p>На N-конце расположен Met1, на C-конце - Cys1367. Зрелая цепь α охватывает позиции 31-736, цепь β - 741-1367.</p><p>* RKRR выделен внутри области FnIII. Нажмите на цвет для выделения.</p>':'<b>Наблюдаемые Cα</b><p>В каждой симметричной копии видны 801 остаток рецептора и 48 остатков IGF-1. * В области FnIII есть пропуски.</p>';
+ $('uncert').innerHTML=isAF?'<details><summary>PAE для пяти позиций (Å)</summary><table id="paet"><tr><th></th>'+M.sites.map(n=>'<th>'+n+'</th>').join('')+'</tr>'+M.pae.map((r,j)=>'<tr><th>'+M.sites[j]+'</th>'+r.map((v,i)=>'<td style="background:'+(i===j?'#edf0f3':tint('#4da396',1,.15+.82*v/32))+'">'+v+'</td>').join('')+'</tr>').join('')+'</table><p>Строка задаёт остаток выравнивания, а столбец задаёт остаток, для которого оценивается ошибка. Чем светлее ячейка вне диагонали, тем выше PAE.</p></details>':'<div class="box">IGF-1 дан в координатах 5U8Q. Лиганд не переносился в модель AlphaFold.</div>';
+ $('hoverPos').textContent=labels==='sites'?'Нумерация P08069':'Координаты Cα';
+}
+function tab(v,to){
+ view=v;
+ $('atlas').hidden=v==='local';$('local').hidden=v!=='local';
+ for(let [k,u] of [['goAF','af'],['goX','x'],['goL','local']]){$(k).classList.toggle('on',v===u);$(k).setAttribute('aria-pressed',String(v===u))}
+ if(v==='local'){if(to)window.initLocal(to);else window.redrawLocal();return}
+ active=models[view];how='regions';labels='sites';reset();fill();paint()
+}
+function zoomBy(t){scale=clamp(scale*t,.62,5);tick()}
+$('goAF').onclick=()=>tab('af');$('goX').onclick=()=>tab('x');$('goL').onclick=()=>tab('local');
+$('switchLocal').onclick=()=>tab('local',sel-30);
+$('colour').onchange=e=>{how=e.target.value;hi=null;fill();paint()};
+$('marks').onchange=e=>{labels=e.target.value;sel=null;fill();paint()};
+$('zMinus').onclick=()=>zoomBy(.82);$('zPlus').onclick=()=>zoomBy(1.22);$('turn').onclick=()=>{yaw+=Math.PI/2;paint()};$('home').onclick=()=>tab(view);
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{
+ if(drag){yaw+=(e.clientX-drag[0])*.009;pitch+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];tick();return}
+ let t,dd=90;
+ for(let p of projected){const d=(p.p[0]-e.offsetX)**2+(p.p[1]-e.offsetY)**2;if(d<dd){t=p.a;dd=d}}
+ $('hoverPos').textContent=t?((t.key[0]==='A'?'P08069':'IGF-1')+', '+t.key+', '+t.aa+t.n+(view==='af'?', pLDDT '+t.conf.toFixed(2):'')):''
+};
+c.onlostpointercapture=()=>{drag=null};c.onwheel=e=>{e.preventDefault();zoomBy(Math.exp(-e.deltaY*.0012))};
+c.onkeydown=e=>{
+ let d=.12;
+ switch(e.key){case 'ArrowUp':pitch-=d;break;case 'ArrowDown':pitch+=d;break;case 'ArrowLeft':yaw-=d;break;case 'ArrowRight':yaw+=d;break;case '+':case '=':zoomBy(1.2);break;case '-':zoomBy(.84);break;case 'Home':tab(view);break;default:return}e.preventDefault();tick()
+};
+function save(blob,ext){
+ const link=document.createElement('a'),url=URL.createObjectURL(blob);
+ link.href=url;link.download='IGF1R_'+(view==='af'?'AFv6':'5U8Q')+'_'+how+'.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
+}
+$('saveCamera').onclick=()=>save(new Blob([JSON.stringify({format:'IGF1R-map-1',view,how,labels,hi,sel,yaw,pitch,roll,scale},null,2)],{type:'application/json'}),'json');
+$('readCamera').onclick=()=>$('cameraFile').click();
+$('cameraFile').onchange=async e=>{
+ try{
+  let f=e.target.files[0];if(!f||f.size>3000)throw Error();
+  let s=JSON.parse(await f.text());
+  if(s.format!=='IGF1R-map-1'||!['af','x'].includes(s.view)||!['regions','conf','chains'].includes(s.how)||(s.view==='x'&&s.how!=='regions')||!['sites','domains','ends','none'].includes(s.labels)||![s.yaw,s.pitch,s.roll,s.scale].every(Number.isFinite)||s.scale<.62||s.scale>5||!(s.sel===null||(M.sites.includes(s.sel)&&models[s.view].ref.has(s.sel)))||!(s.hi===null||(Number.isInteger(s.hi)&&s.hi>=0&&s.hi<(s.view==='x'?7:s.how==='regions'?9:4))))throw Error();
+  tab(s.view);({how,labels,hi,sel,yaw,pitch,roll,scale}=s);fill();paint()
+ }catch(err){$('expHint').textContent='Выберите файл ракурса JSON, сохранённый из этой карты.'}finally{e.target.value=''}
+};
+$('saveImage').onclick=()=>{
+ const cv=document.createElement('canvas'),g=cv.getContext('2d');
+ cv.width=3000;cv.height=2580;g.scale(3,3);g.fillStyle='white';g.fillRect(0,0,1000,860);
+ const text=(x,y,s,size=13,color=ink)=>{g.font='600 '+size+'px '+font;g.textBaseline='alphabetic';g.textAlign='left';g.fillStyle=color;g.fillText(s,x,y)};
+ text(26,35,view==='af'?'IGF1R precursor   /   Predicted monomer':'IGF1R ectodomain with IGF-1   /   X-ray structure',21);
+ text(26,60,(view==='af'?'AlphaFold DB AF-P08069-F1 v6   /   P08069 positions 1-1367':'PDB 5U8Q   /   3.27 Å   /   Assembly 1, receptor A and ligand B, operators 1 and 2')+'   /   '+({regions:'Regions',chains:'Processing',conf:'pLDDT (0-100)'})[how],14,green);
+ g.save();g.translate(20,73);g.beginPath();g.rect(0,0,960,622);g.clip();render(g,960,622,true);g.restore();
+ let x=26,y=727;
+ for(let [i,[t,col]] of list().entries()){
+  t=t.replace('*','')+(i===hi?' (focus)':'');g.font='600 13px '+font;let ww=g.measureText(t).width+44;if(x+ww>979){x=26;y+=25}
+  g.fillStyle=col;g.fillRect(x,y-11,11,11);text(x+17,y,t);x+=ww
+ }
+ const angles=[yaw,pitch,roll].map(t=>(180*t/Math.PI).toFixed(1)+'°').join(' / ');
+ text(26,790,'Cα trace   /   IGF1R numbering follows P08069   /   Y / X / Z rotations   '+angles+'   /   Zoom '+scale.toFixed(2)+'×',13);
+ text(26,815,labels==='sites'?'Markers show reference sites. Orange indicates the two L2 sites. Purple indicates other study sites, where resolved.':'Labels refer to the displayed coordinates. The scale bar applies to the projected coordinates.',13,'#50697c');
+ text(26,838,view==='af'?'Predicted relative domain positions require PAE review. Adapted from AlphaFold DB, Google DeepMind and EMBL-EBI, CC BY 4.0.':'Missing residues are omitted. IGF-1 is shown in magenta. The first and last observed A/1 positions are fragment boundaries.',12,'#50697c');
+ cv.toBlob(b=>save(b,'png'),'image/png')
+};
+window.addEventListener('resize',tick);
+window.addEventListener('DOMContentLoaded',()=>tab('af'));
+})();
+</script>

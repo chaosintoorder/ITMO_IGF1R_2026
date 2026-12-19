@@ -1,0 +1,6 @@
+alias,pos,protein,coding_candidate,region,source_check,transcript,protein_accession,window_9aa
+A37T,67,p.Ala67Thr,c.199G>A,L1,"candidate, check original numbering",NM_000875.5,NP_000866.1,LISKAEDYR
+R407H,437,p.Arg437His,c.1310G>A,L2,ClinVar 198108,NM_000875.5,NP_000866.1,DWDHRNLTI
+R431L,461,p.Arg461Leu,c.1382G>T,L2,family B,NM_000875.5,NP_000866.1,SEIYRMEEV
+R739Q,739,p.Arg739Gln,c.2216G>A,processing,"family A, ClinVar 14793",NM_000875.5,NP_000866.1,PERKRRDVM
+D1135E,1135,p.Asp1135Glu,c.3405C>G,kinase,family C,NM_000875.5,NP_000866.1,FVHRDLAAR

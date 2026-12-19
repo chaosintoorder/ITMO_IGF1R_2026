@@ -1,0 +1,156 @@
+{
+  "environment": "WSL",
+  "version": "5.1",
+  "protocol": {
+    "common": [
+      "--pH=7.0",
+      "--temperature=298",
+      "--ionStrength=0.05",
+      "--timeSeedRotabase=false"
+    ],
+    "individual_list": {
+      "R407H": "RA407H;",
+      "R431L": "RA431L;"
+    },
+    "RepairPDB_per_chain": 1,
+    "BuildModel_calls_per_case": 5,
+    "numberOfRuns": 1,
+    "out-pdb": true,
+    "energy": "variant minus paired WT in kcal/mol"
+  },
+  "runner_sha256": "74592e49b1b2b3e61e089559b493010b89f13145cea6ef887249854e91b3c474",
+  "start_utc": "2026-12-18T03:30:53.190339+00:00",
+  "end_utc": "2026-12-18T03:50:24.488004+00:00",
+  "scope": "Observed receptor chain A only. No ligand, glycans or partner chain. Technical calls may be identical.",
+  "runs_sha256": "16e2b7ab0cca6d9381af2ef2d4584650647f29c3c5a2cf32ff548ef6b3dbdedb",
+  "status": "complete",
+  "verified_pairs": 20,
+  "WT_sha256": {
+    "5U8R": "0f977c8405482b9120f4e05b3afcb1a90a188aa43acbad0faef52d67b7299c34",
+    "5U8Q": "23e4b4088a61a3470da5632ad893b7c0e55762e0794a41c2686b8089bc9df113"
+  },
+  "archive": "IGF1R_FoldX_WSL_20261218T033053_190229Z.zip",
+  "archive_sha256": "f67645f9dfa5c533a8c43aa4112fafb5fba25db68008eddceb7c807f91f87998",
+  "source_colab": "IGF1R_L2_20261218T023846_575608Z.zip",
+  "source_colab_sha256": "34bbb49b3737b59cbad36a88988d3e695201bd6db20235ea35bd63a230bf4c53",
+  "data_kind": "Student WSL run. Derived export contains unmodified CSVs and L2 ATOM records only. No program installation or logs.",
+  "selection": "All chain A ATOM records with author numbers 300 to 460, blank alternate location and insertion code, in source order. The 5 paired models in each condition have identical SHA-256 per type. Use pair 01 once. Offsets +30 apply only to these chains.",
+  "mapping": {
+    "inputs/wsl_L2/5U8R_repair.pdb": {
+      "source": "foldx/5U8R/repair/ref_Repair.pdb",
+      "source_full_sha256": "1ed8602d6ca9b0084496e75d86d3eacf0066fde3840af88263b8b4de00850023"
+    },
+    "inputs/wsl_L2/5U8R_R407H_paired_WT.pdb": {
+      "source": "foldx/5U8R/R407H_01/WT_wtinput_1.pdb",
+      "source_full_sha256": "0a63186ab829eeba1300b1c78d0eff2599b6993b310363769afb61a331918534"
+    },
+    "inputs/wsl_L2/5U8R_R407H_variant.pdb": {
+      "source": "foldx/5U8R/R407H_01/wtinput_1.pdb",
+      "source_full_sha256": "6057d8daaa2b8963c66a1b6cd11e68ac6d98cb99d3783545138c1adcb5294506"
+    },
+    "inputs/wsl_L2/5U8R_R431L_paired_WT.pdb": {
+      "source": "foldx/5U8R/R431L_01/WT_wtinput_1.pdb",
+      "source_full_sha256": "b46d491e31b9723366fa38f263a8f4e3ce1604ad5e265424d582ab010186f044"
+    },
+    "inputs/wsl_L2/5U8R_R431L_variant.pdb": {
+      "source": "foldx/5U8R/R431L_01/wtinput_1.pdb",
+      "source_full_sha256": "724bce32fb09b077465bd7eb7e3fa7d41619bc44884692a7c33b06f6f4e74711"
+    },
+    "inputs/wsl_L2/5U8Q_repair.pdb": {
+      "source": "foldx/5U8Q/repair/ref_Repair.pdb",
+      "source_full_sha256": "135015e04174feea878098b0073e0134f6be70b4aefe684ceb0645d99d97b9d9"
+    },
+    "inputs/wsl_L2/5U8Q_R407H_paired_WT.pdb": {
+      "source": "foldx/5U8Q/R407H_01/WT_wtinput_1.pdb",
+      "source_full_sha256": "c6eb06813be0302239aaee874f991174101bb628c00fc815ee0069585c7cb48f"
+    },
+    "inputs/wsl_L2/5U8Q_R407H_variant.pdb": {
+      "source": "foldx/5U8Q/R407H_01/wtinput_1.pdb",
+      "source_full_sha256": "8b6277d16c4ed34205e43c3590cfe6f9bb118252d7c196e77bad5d2f39d8cf56"
+    },
+    "inputs/wsl_L2/5U8Q_R431L_paired_WT.pdb": {
+      "source": "foldx/5U8Q/R431L_01/WT_wtinput_1.pdb",
+      "source_full_sha256": "26cb58a6144a8bf676ebccbccae8be6f8fd9f73e23188ffefa55c6cf7ebcc77f"
+    },
+    "inputs/wsl_L2/5U8Q_R431L_variant.pdb": {
+      "source": "foldx/5U8Q/R431L_01/wtinput_1.pdb",
+      "source_full_sha256": "f8ac615ffd8e91e080a3fef95d03c86a56fc6068e32b9700860e12d674bc8bc4"
+    }
+  },
+  "matching_pairs": {
+    "5U8R_R407H_paired_WT": {
+      "5U8R/R407H_01/WT_wtinput_1.pdb": "0a63186ab829eeba1300b1c78d0eff2599b6993b310363769afb61a331918534",
+      "5U8R/R407H_02/WT_wtinput_1.pdb": "0a63186ab829eeba1300b1c78d0eff2599b6993b310363769afb61a331918534",
+      "5U8R/R407H_03/WT_wtinput_1.pdb": "0a63186ab829eeba1300b1c78d0eff2599b6993b310363769afb61a331918534",
+      "5U8R/R407H_04/WT_wtinput_1.pdb": "0a63186ab829eeba1300b1c78d0eff2599b6993b310363769afb61a331918534",
+      "5U8R/R407H_05/WT_wtinput_1.pdb": "0a63186ab829eeba1300b1c78d0eff2599b6993b310363769afb61a331918534"
+    },
+    "5U8R_R407H_variant": {
+      "5U8R/R407H_01/wtinput_1.pdb": "6057d8daaa2b8963c66a1b6cd11e68ac6d98cb99d3783545138c1adcb5294506",
+      "5U8R/R407H_02/wtinput_1.pdb": "6057d8daaa2b8963c66a1b6cd11e68ac6d98cb99d3783545138c1adcb5294506",
+      "5U8R/R407H_03/wtinput_1.pdb": "6057d8daaa2b8963c66a1b6cd11e68ac6d98cb99d3783545138c1adcb5294506",
+      "5U8R/R407H_04/wtinput_1.pdb": "6057d8daaa2b8963c66a1b6cd11e68ac6d98cb99d3783545138c1adcb5294506",
+      "5U8R/R407H_05/wtinput_1.pdb": "6057d8daaa2b8963c66a1b6cd11e68ac6d98cb99d3783545138c1adcb5294506"
+    },
+    "5U8R_R431L_paired_WT": {
+      "5U8R/R431L_01/WT_wtinput_1.pdb": "b46d491e31b9723366fa38f263a8f4e3ce1604ad5e265424d582ab010186f044",
+      "5U8R/R431L_02/WT_wtinput_1.pdb": "b46d491e31b9723366fa38f263a8f4e3ce1604ad5e265424d582ab010186f044",
+      "5U8R/R431L_03/WT_wtinput_1.pdb": "b46d491e31b9723366fa38f263a8f4e3ce1604ad5e265424d582ab010186f044",
+      "5U8R/R431L_04/WT_wtinput_1.pdb": "b46d491e31b9723366fa38f263a8f4e3ce1604ad5e265424d582ab010186f044",
+      "5U8R/R431L_05/WT_wtinput_1.pdb": "b46d491e31b9723366fa38f263a8f4e3ce1604ad5e265424d582ab010186f044"
+    },
+    "5U8R_R431L_variant": {
+      "5U8R/R431L_01/wtinput_1.pdb": "724bce32fb09b077465bd7eb7e3fa7d41619bc44884692a7c33b06f6f4e74711",
+      "5U8R/R431L_02/wtinput_1.pdb": "724bce32fb09b077465bd7eb7e3fa7d41619bc44884692a7c33b06f6f4e74711",
+      "5U8R/R431L_03/wtinput_1.pdb": "724bce32fb09b077465bd7eb7e3fa7d41619bc44884692a7c33b06f6f4e74711",
+      "5U8R/R431L_04/wtinput_1.pdb": "724bce32fb09b077465bd7eb7e3fa7d41619bc44884692a7c33b06f6f4e74711",
+      "5U8R/R431L_05/wtinput_1.pdb": "724bce32fb09b077465bd7eb7e3fa7d41619bc44884692a7c33b06f6f4e74711"
+    },
+    "5U8Q_R407H_paired_WT": {
+      "5U8Q/R407H_01/WT_wtinput_1.pdb": "c6eb06813be0302239aaee874f991174101bb628c00fc815ee0069585c7cb48f",
+      "5U8Q/R407H_02/WT_wtinput_1.pdb": "c6eb06813be0302239aaee874f991174101bb628c00fc815ee0069585c7cb48f",
+      "5U8Q/R407H_03/WT_wtinput_1.pdb": "c6eb06813be0302239aaee874f991174101bb628c00fc815ee0069585c7cb48f",
+      "5U8Q/R407H_04/WT_wtinput_1.pdb": "c6eb06813be0302239aaee874f991174101bb628c00fc815ee0069585c7cb48f",
+      "5U8Q/R407H_05/WT_wtinput_1.pdb": "c6eb06813be0302239aaee874f991174101bb628c00fc815ee0069585c7cb48f"
+    },
+    "5U8Q_R407H_variant": {
+      "5U8Q/R407H_01/wtinput_1.pdb": "8b6277d16c4ed34205e43c3590cfe6f9bb118252d7c196e77bad5d2f39d8cf56",
+      "5U8Q/R407H_02/wtinput_1.pdb": "8b6277d16c4ed34205e43c3590cfe6f9bb118252d7c196e77bad5d2f39d8cf56",
+      "5U8Q/R407H_03/wtinput_1.pdb": "8b6277d16c4ed34205e43c3590cfe6f9bb118252d7c196e77bad5d2f39d8cf56",
+      "5U8Q/R407H_04/wtinput_1.pdb": "8b6277d16c4ed34205e43c3590cfe6f9bb118252d7c196e77bad5d2f39d8cf56",
+      "5U8Q/R407H_05/wtinput_1.pdb": "8b6277d16c4ed34205e43c3590cfe6f9bb118252d7c196e77bad5d2f39d8cf56"
+    },
+    "5U8Q_R431L_paired_WT": {
+      "5U8Q/R431L_01/WT_wtinput_1.pdb": "26cb58a6144a8bf676ebccbccae8be6f8fd9f73e23188ffefa55c6cf7ebcc77f",
+      "5U8Q/R431L_02/WT_wtinput_1.pdb": "26cb58a6144a8bf676ebccbccae8be6f8fd9f73e23188ffefa55c6cf7ebcc77f",
+      "5U8Q/R431L_03/WT_wtinput_1.pdb": "26cb58a6144a8bf676ebccbccae8be6f8fd9f73e23188ffefa55c6cf7ebcc77f",
+      "5U8Q/R431L_04/WT_wtinput_1.pdb": "26cb58a6144a8bf676ebccbccae8be6f8fd9f73e23188ffefa55c6cf7ebcc77f",
+      "5U8Q/R431L_05/WT_wtinput_1.pdb": "26cb58a6144a8bf676ebccbccae8be6f8fd9f73e23188ffefa55c6cf7ebcc77f"
+    },
+    "5U8Q_R431L_variant": {
+      "5U8Q/R431L_01/wtinput_1.pdb": "f8ac615ffd8e91e080a3fef95d03c86a56fc6068e32b9700860e12d674bc8bc4",
+      "5U8Q/R431L_02/wtinput_1.pdb": "f8ac615ffd8e91e080a3fef95d03c86a56fc6068e32b9700860e12d674bc8bc4",
+      "5U8Q/R431L_03/wtinput_1.pdb": "f8ac615ffd8e91e080a3fef95d03c86a56fc6068e32b9700860e12d674bc8bc4",
+      "5U8Q/R431L_04/wtinput_1.pdb": "f8ac615ffd8e91e080a3fef95d03c86a56fc6068e32b9700860e12d674bc8bc4",
+      "5U8Q/R431L_05/wtinput_1.pdb": "f8ac615ffd8e91e080a3fef95d03c86a56fc6068e32b9700860e12d674bc8bc4"
+    }
+  },
+  "file_sha256": {
+    "tables/foldx_wsl/runs.csv": "16e2b7ab0cca6d9381af2ef2d4584650647f29c3c5a2cf32ff548ef6b3dbdedb",
+    "tables/foldx_wsl/summary.csv": "1ff0192a9418567ebc8b07d6518d9167bfee99890758c42a3b54bbe8d799dbb5",
+    "inputs/wsl_L2/5U8R_repair.pdb": "70dd188d4450a560b21114ffa7e59b8cc08694df68a84bdabffc7050bc3863ed",
+    "inputs/wsl_L2/5U8R_R407H_paired_WT.pdb": "23d43a080c7b82b95babec119c748421703d881fe03fe804055569111cecc6b5",
+    "inputs/wsl_L2/5U8R_R407H_variant.pdb": "5003440a040ca3ea8c116877abf7f545b23ecf396870ad3aceb8e7d2c83f437a",
+    "inputs/wsl_L2/5U8R_R431L_paired_WT.pdb": "4210c3b5471f52b57a11f042ae572016af3f2a50de19f5c1c6151e5bbc2fc121",
+    "inputs/wsl_L2/5U8R_R431L_variant.pdb": "a7d0dfa29081cab2461055aab7757c19b5a62dd8b15c865022f54cdd9d30f811",
+    "inputs/wsl_L2/5U8Q_repair.pdb": "1ee5018a7af64e0fd4fd94c51cd359bd9f1497a6d732ab1a19a0e29ed6445a21",
+    "inputs/wsl_L2/5U8Q_R407H_paired_WT.pdb": "a717a9f1046a7cea04a9b989565aa19c1fe8580753efad52f05c0f53bf1a56c8",
+    "inputs/wsl_L2/5U8Q_R407H_variant.pdb": "be87265c3cff9d50776c229c6b7468bc02835b670c45ceb87bee27d7b97d354a",
+    "inputs/wsl_L2/5U8Q_R431L_paired_WT.pdb": "2080ad822305af52e0d69b175cadb5846a362d8a82ccc26f7e9861e44b080f39",
+    "inputs/wsl_L2/5U8Q_R431L_variant.pdb": "93f766e1e545b02e6a665b68aacc44b29e4602a181eb93e1c48808741759fd6a",
+    "wt/5U8R_A.pdb": "0f977c8405482b9120f4e05b3afcb1a90a188aa43acbad0faef52d67b7299c34",
+    "wt/5U8Q_A.pdb": "23e4b4088a61a3470da5632ad893b7c0e55762e0794a41c2686b8089bc9df113",
+    "scripts/IGF1R_FoldX.py": "0274d428306c9c5d75a9474e74a444b5faa1222d72abb419dba78bd5578fa5a2"
+  },
+  "release_note": "runner_sha256 identifies the original WSL run. file_sha256 covers the public files. The published wrapper has revised labels and omits the unused cloud and comparison options. The calculation protocol is unchanged."
+}

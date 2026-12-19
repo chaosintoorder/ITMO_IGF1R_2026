@@ -1,0 +1,13 @@
+PDB,pos,partner,eligible,n_contacts,min_A,nearest_chain_operator_auth
+5U8R,437,same receptor chain,798,8,3.0018374,A/1 N374
+5U8R,437,second receptor chain,801,0,23.271463,A/2 R336
+5U8R,437,IGF-1,0,NA,NA,NA
+5U8R,461,same receptor chain,798,4,3.1167647,A/1 S427
+5U8R,461,second receptor chain,801,0,23.578166,A/2 L556
+5U8R,461,IGF-1,0,NA,NA,NA
+5U8Q,437,same receptor chain,796,3,3.7309223,A/1 W402
+5U8Q,437,second receptor chain,799,0,18.609554,A/2 R336
+5U8Q,437,IGF-1,96,0,33.64839,B/1 P39
+5U8Q,461,same receptor chain,796,5,2.4787873,A/1 D405
+5U8Q,461,second receptor chain,799,0,21.365786,A/2 R336
+5U8Q,461,IGF-1,96,0,45.948061,B/1 P39

@@ -1,0 +1,13 @@
+PDB,alias,site_P08069,before,after,n_before,n_after,n_retained,n_lost,n_gained,lost_P08069,gained_P08069
+5U8R,R407H,437,input,repair,8,8,8,0,0,-,-
+5U8R,R407H,437,repair,paired_WT,8,8,8,0,0,-,-
+5U8R,R407H,437,paired_WT,variant,8,4,3,5,1,SER400 LEU402 ASN404 LEU405 ARG406,ASP433
+5U8Q,R407H,437,input,repair,3,6,3,0,3,-,SER400 PHE401 LEU402
+5U8Q,R407H,437,repair,paired_WT,6,6,6,0,0,-,-
+5U8Q,R407H,437,paired_WT,variant,6,3,3,3,0,SER400 PHE401 LEU402,-
+5U8R,R431L,461,input,repair,4,4,3,1,1,ASP433,ASP435
+5U8R,R431L,461,repair,paired_WT,4,4,4,0,0,-,-
+5U8R,R431L,461,paired_WT,variant,4,3,3,1,0,ASP435,-
+5U8Q,R431L,461,input,repair,5,4,4,1,0,ASP433,-
+5U8Q,R431L,461,repair,paired_WT,4,4,4,0,0,-,-
+5U8Q,R431L,461,paired_WT,variant,4,3,3,1,0,ASP435,-

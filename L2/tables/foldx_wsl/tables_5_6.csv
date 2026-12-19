@@ -1,0 +1,5 @@
+Template,Variant,States,WT_count,Counts_by_state,Flags,PDB,alias,n,mean_kcal_mol,SD_kcal_mol,min_kcal_mol,max_kcal_mol,unique_values
+5U8R A,p.Arg437His,3,8,3 / 3 / 4,0,5U8R,R407H,5,-0.381842,0.0,-0.381842,-0.381842,1
+5U8Q A,p.Arg437His,3,3,3 / 3 / 3,0,5U8Q,R407H,5,1.58622,0.0,1.58622,1.58622,1
+5U8R A,p.Arg461Leu,3,4,5 / 5 / 5,0,5U8R,R431L,5,2.92528,0.0,2.92528,2.92528,1
+5U8Q A,p.Arg461Leu,3,5,4 / 5 / 5,0,5U8Q,R431L,5,1.73552,0.0,1.73552,1.73552,1

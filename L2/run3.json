@@ -1,0 +1,27 @@
+{
+  "checked_WT": true,
+  "FoldX_status": "complete",
+  "map_included": true,
+  "restored_from_user_zip": true,
+  "pymol_PDBs": 12,
+  "rotamer_tables": true,
+  "FoldX_summary": true,
+  "FoldX_attempted": false,
+  "FoldX_executed_in_this_session": false,
+  "FoldX_source_archive": "IGF1R_FoldX_WSL_20261218T033053_190229Z.zip",
+  "FoldX_source_environment": "WSL",
+  "FoldX_version": "5.1",
+  "local_pair_check": true,
+  "time_utc": "2026-12-18T04:52:59.836565+00:00",
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "ipython": "7.34.0"
+  },
+  "scope": "Human IGF1R. Two L2 crystal chains and local models, plus an AFDB v6 precursor map and a separate 5U8Q assembly view.",
+  "known_inputs": {
+    "5U8R": "cbb1b8eec9d5512820801de830e3fffe214e816ebb5c3d4384a0a1e44b48f065",
+    "5U8Q": "4c26e7c048222d64ae118c27e299ee0baf8e1bc2961457a495116adefadbc980"
+  }
+}
